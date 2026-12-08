@@ -114,7 +114,7 @@ smartprix-smartphone-data-scraping/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/nikhilkumar210h-debug/smartprix-smartphone-data-scraping.git
+git clone https://github.com/nikhil-kumar-210h/smartprix-smartphone-data-scraping.git
 ```
 
 ### 2. Navigate to the Project Directory
