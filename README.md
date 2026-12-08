@@ -219,4 +219,4 @@ This project is licensed under the MIT License.
 ## 👤 Author
 
 **Nikhil Kumar**
-GitHub: [@nikhilkumar210h-debug](https://github.com/nikhilkumar210h-debug)
+GitHub: [@nikhil-kumar-210h](https://github.com/nikhil-kumar-210h)
