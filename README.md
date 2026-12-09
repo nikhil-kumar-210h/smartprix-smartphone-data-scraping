@@ -54,7 +54,7 @@ The cleaned dataset (`cleaned_phones.csv`) contains the following columns:
 | `front_camera_mp` | Front camera resolution (MP) |
 | `other_config` | Additional info (memory card support, OS version) |
 
-> Note: Fields are extracted using regex parsing from raw spec strings and may vary slightly depending on how a listing was originally formatted on the source site.
+> Note: Fields are extracted using regex parsing from raw spec strings and may vary slightly depending on how a listing was originally formatted on the source site. Some optional specifications may remain missing when they are not present in the source listing. The cleaning workflow keeps missing clock-speed and refresh-rate values as missing instead of replacing them with arbitrary defaults; choose a justified imputation strategy during downstream analysis.
 
 ---
 
@@ -65,7 +65,7 @@ smartprix-smartphone-data-scraping/
 ├── smartphone_scrap.ipynb        # Scrapes raw data using Selenium + BeautifulSoup
 ├── phones_clean.ipynb            # Cleans and structures the raw data
 ├── scrapped_smartphones_raw.csv  # Raw scraped dataset (1028 rows)
-├── cleaned_phones.csv            # Final cleaned dataset (610 rows, 22 columns)
+├── cleaned_phones.csv            # Final cleaned dataset (610 rows, 25 columns in the committed snapshot)
 ├── smartprix.html                # Saved raw HTML page source
 ├── README.md
 └── requirements.txt
@@ -95,7 +95,7 @@ smartprix-smartphone-data-scraping/
 - Export the raw data to `scrapped_smartphones_raw.csv`
 
 **2. Cleaning (`phones_clean.ipynb`)**
-- Identify and handle missing values and rows with incomplete data
+- Remove rows missing core product fields while retaining missing values for optional specifications
 - Detect and remove duplicate phone entries (keeping the most complete record)
 - Strip currency symbols and convert price to an integer
 - Split combined spec strings into individual, typed columns:
@@ -151,16 +151,8 @@ Run `smartphone_scrap.ipynb` first to (re)scrape data, then `phones_clean.ipynb`
 
 ## 📦 Requirements
 
-Create a `requirements.txt` file containing:
+The dependencies are listed in `requirements.txt`. Install them using:
 
-```
-pandas
-numpy
-selenium
-beautifulsoup4
-```
-
-Install all dependencies using:
 ```bash
 pip install -r requirements.txt
 ```
@@ -173,7 +165,7 @@ The project generates:
 - A raw dataset scraped directly from Smartprix (`scrapped_smartphones_raw.csv`)
 - A cleaned, fully structured, and typed CSV dataset (`cleaned_phones.csv`)
 
-The cleaned dataset can be used for:
+The committed `cleaned_phones.csv` snapshot contains 610 rows and 25 data columns. The row count may change when the notebooks are rerun because the source website and available listings can change. The cleaned dataset can be used for:
 - Exploratory Data Analysis (EDA)
 - Price prediction and trend analysis
 - Feature-based phone comparison and recommendation systems
