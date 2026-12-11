@@ -65,7 +65,7 @@ smartprix-smartphone-data-scraping/
 ├── smartphone_scrap.ipynb        # Scrapes raw data using Selenium + BeautifulSoup
 ├── phones_clean.ipynb            # Cleans and structures the raw data
 ├── scrapped_smartphones_raw.csv  # Raw scraped dataset (1028 rows)
-├── cleaned_phones.csv            # Final cleaned dataset (610 rows, 25 columns in the committed snapshot)
+├── cleaned_phones.csv            # Final cleaned dataset (758 rows, 25 data columns in the committed snapshot)
 ├── smartprix.html                # Saved raw HTML page source
 ├── README.md
 └── requirements.txt
@@ -165,7 +165,7 @@ The project generates:
 - A raw dataset scraped directly from Smartprix (`scrapped_smartphones_raw.csv`)
 - A cleaned, fully structured, and typed CSV dataset (`cleaned_phones.csv`)
 
-The committed `cleaned_phones.csv` snapshot contains 610 rows and 25 data columns. The row count may change when the notebooks are rerun because the source website and available listings can change. The cleaned dataset can be used for:
+The committed `cleaned_phones.csv` snapshot contains 758 rows and 25 data columns. The row count may change when the notebooks are rerun because the source website and available listings can change. The cleaned dataset can be used for:
 - Exploratory Data Analysis (EDA)
 - Price prediction and trend analysis
 - Feature-based phone comparison and recommendation systems
