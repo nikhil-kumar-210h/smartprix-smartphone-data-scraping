@@ -96,7 +96,7 @@ smartprix-smartphone-data-scraping/
 
 **2. Cleaning (`phones_clean.ipynb`)**
 - Remove rows missing core product fields while retaining missing values for optional specifications
-- Detect and remove duplicate phone entries (keeping the most complete record)
+- Remove duplicate phone names using `drop_duplicates(subset='name', keep='last')`. This keeps the last encountered row for each name; it does not compare completeness, and listings with the same name but different configurations may need manual review.
 - Strip currency symbols and convert price to an integer
 - Split combined spec strings into individual, typed columns:
   - SIM info → sim type, network, VoLTE, eSIM, Wi-Fi, NFC, IR Blaster
